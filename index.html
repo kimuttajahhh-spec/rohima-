@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kuliner Premium - Rasa Otentik Modern</title>
+    <!-- FontAwesome Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-color: #f8f9fa;
+            --card-bg: #ffffff;
+            --text-color: #212529;
+            --text-secondary: #6c757d;
+            --accent-color: #ff6b6b;
+            --accent-hover: #ee5253;
+            --border-color: #e9ecef;
+            --shadow: 0 10px 30px rgba(0,0,0,0.08);
+            --footer-bg: #ffffff;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #121212;
+            --card-bg: #1e1e1e;
+            --text-color: #f8f9fa;
+            --text-secondary: #adb5bd;
+            --accent-color: #ff6b6b;
+            --accent-hover: #ee5253;
+            --border-color: #2d2d2d;
+            --shadow: 0 10px 30px rgba(0,0,0,0.5);
+            --footer-bg: #1e1e1e;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Poppins', sans-serif;
+            transition: background-color 0.3s, color 0.3s;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding-bottom: 120px; /* Space for sticky footer */
+        }
+
+        header {
+            text-align: center;
+            padding: 40px 20px 20px;
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 5px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 1.8rem;
+            margin: 40px 0 20px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 4px;
+            background: var(--accent-color);
+            margin: 8px auto 0;
+            border-radius: 2px;
+        }
+
+        /* Menu Grid */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+        }
+
+        .menu-card {
+            background-color: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .menu-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            background-color: #ccc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: #fff;
+        }
+
+        .menu-info {
+            padding: 20px;
+        }
+
+        .menu-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .menu-price {
+            font-size: 1.1rem;
+            color: var(--accent-color);
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .btn-add {
+            width: 100%;
+            padding: 10px;
+            background-color: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-add:hover {
+            background-color: var(--accent-hover);
+        }
+
+        /* FAQ Section */
+        .faq-item {
+            background: var(--card-bg);
+            margin-bottom: 15px;
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+        }
+
+        .faq-question {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--accent-color);
+        }
+
+        /* Reviews Section */
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .review-card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            box-shadow: var(--shadow);
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .reviewer-name {
+            font-weight: 600;
+        }
+
+        .stars {
+            color: #f1c40f;
+            font-size: 0.9rem;
+        }
+
+        /* Cart Drawer / Modal */
+        .cart-modal {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            max-width: 400px;
+            height: 100%;
+            background: var(--card-bg);
+            box-shadow: -5px 0 25px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: right 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .cart-modal.active {
+            right: 0;
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 15px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            margin: 20px 0;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .cart-footer {
+            border-top: 1px solid var(--border-color);
+            padding-top: 15px;
+        }
+
+        .btn-checkout {
+            width: 100%;
+            padding: 12px;
+            background: #25d366;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .overlay {
+            position: fixed;
+            top:0; left:0; width:100%; height:100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+            display: none;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        /* Nav Drawer untuk Titik 3 / Menu */
+        .menu-drawer {
+            position: fixed;
+            bottom: -100%;
+            left: 0;
+            width: 100%;
+            background: var(--card-bg);
+            border-radius: 20px 20px 0 0;
+            padding: 25px;
+            box-shadow: 0 -5px 25px rgba(0,0,0,0.2);
+            z-index: 1000;
+            transition: bottom 0.3s ease;
+        }
+
+        .menu-drawer.active {
+            bottom: 0;
+        }
+
+        /* Sticky Bottom Navigation Footer */
+        .bottom-footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--footer-bg);
+            border-top: 1px solid var(--border-color);
+            padding: 12px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 990;
+            box-shadow: 0 -5px 15px rgba(0,0,0,0.05);
+        }
+
+        .brand-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand-name {
+            font-weight: 700;
+            font-size: 1rem;
+            color: var(--accent-color);
+        }
+
+        .brand-slogan {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .footer-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .icon-btn {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 1.2rem;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -6px;
+            right: -8px;
+            background: var(--accent-color);
+            color: white;
+            font-size: 0.7rem;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Social Media Icons */
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .social-links a {
+            color: var(--text-color);
+            font-size: 1.5rem;
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-color);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <h1>Dapur Rasa Premium</h1>
+        <p style="color: var(--text-secondary);">Nikmati Makanan & Minuman Pilihan Berkualitas</p>
+    </header>
+
+    <div class="container">
+        <!-- Main Menu Section -->
+        <h2 class="section-title">Menu Utama</h2>
+        <div class="menu-grid">
+            <!-- Menu 1 -->
+            <div class="menu-card">
+                <div class="menu-img" style="background: #e67e22;"><i class="fa-solid fa-bowl-rice"></i></div>
+                <div class="menu-info">
+                    <div class="menu-title">Nasi Goreng Special</div>
+                    <div class="menu-price">Rp 25.000</div>
+                    <button class="btn-add" onclick="addToCart('Nasi Goreng Special', 25000)">+ Tambah</button>
+                </div>
+            </div>
+            <!-- Menu 2 -->
+            <div class="menu-card">
+                <div class="menu-img" style="background: #e74c3c;"><i class="fa-solid fa-ice-cream"></i></div>
+                <div class="menu-info">
+                    <div class="menu-title">Es Campur Spesial</div>
+                    <div class="menu-price">Rp 18.000</div>
+                    <button class="btn-add" onclick="addToCart('Es Campur Spesial', 18000)">+ Tambah</button>
+                </div>
+            </div>
+            <!-- Menu 3 -->
+            <div class="menu-card">
+                <div class="menu-img" style="background: #f1c40f;"><i class="fa-solid fa-glass-water"></i></div>
+                <div class="menu-info">
+                    <div class="menu-title">Jus Jeruk Peras</div>
+                    <div class="menu-price">Rp 12.000</div>
+                    <button class="btn-add" onclick="addToCart('Jus Jeruk Peras', 12000)">+ Tambah</button>
+                </div>
+            </div>
+            <!-- Menu 4 -->
+            <div class="menu-card">
+                <div class="menu-img" style="background: #2ecc71;"><i class="fa-solid fa-utensils"></i></div>
+                <div class="menu-info">
+                    <div class="menu-title">Ayam Bakar Madu</div>
+                    <div class="menu-price">Rp 30.000</div>
+                    <button class="btn-add" onclick="addToCart('Ayam Bakar Madu', 30000)">+ Tambah</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- FAQ Section -->
+        <h2 class="section-title">Pertanyaan Umum (FAQ)</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question"><i class="fa-solid fa-circle-question"></i> Bagaimana cara melakukan pemesanan?</div>
+                <div class="faq-answer">Cukup pilih menu favorit Anda, masukkan ke keranjang, dan tekan tombol Checkout. Anda akan langsung terhubung ke WhatsApp kami.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question"><i class="fa-solid fa-circle-question"></i> Berapa lama waktu pengiriman?</div>
+                <div class="faq-answer">Rata-rata pengiriman membutuhkan waktu 30-45 menit tergantung lokasi Anda.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question"><i class="fa-solid fa-circle-question"></i> Apakah bahan yang digunakan halal?</div>
+                <div class="faq-answer">Ya, 100% seluruh bahan dan proses pembuatan dijamin halal dan higienis.</div>
+            </div>
+        </div>
+
+        <!-- Reviews Section (6 Pembeli) -->
+        <h2 class="section-title">Ulasan Pembeli</h2>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="review-header">
+                    <span class="reviewer-name">Budi Santoso</span>
+                    <span class="stars">★★★★★</span>
+                </div>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">"Nasi gorengnya mantap banget! Bumbunya meresap dan porsinya kenyang."</p>
+            </div>
+            <div class="review-card">
+                <div class="review-header">
+                    <span class="reviewer-name">Siti Aminah</span>
+                    <span class="stars">★★★★★</span>
+                </div>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">"Es campurnya segel pisan, cocok diminum pas siang-siang. Mantap!"</p>
+            </div>
+            <div class="review-card">
+                <div class="review-header">
+                    <span class="reviewer-name">Rian Pratama</span>
+                    <span class="stars">★★★★☆</span>
+                </div>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">"Jus jeruknya segar manis alami, bukan pemanis buatan. Recomended."</p>
+            </div>
+            <div class="review-card">
+                <div class="review-header">
+                    <span class="reviewer-name">Dewi Lestari</span>
+                    <span class="stars">★★★★★</span>
+                </div>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">"Pelayanan cepat via WhatsApp, pesan langsung diantar hangat-hangat."</p>
+            </div>
+            <div class="review-card">
+                <div class="review-header">
+                    <span class="reviewer-name">Eko Prasetyo</span>
+                    <span class="stars">★★★★★</span>
+                </div>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">"Ayam bakarnya empuk banget, bumbu madunya juara deh!"</p>
+            </div>
+            <div class="review-card">
+                <div class="review-header">
+                    <span class="reviewer-name">Nadia Putri</span>
+                    <span class="stars">★★★★★</span>
+                </div>
+                <p style="color: var(--text-secondary); font-size: 0.9rem;">"Tampilan websitenya keren dan gampang banget buat order!"</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Overlay Background -->
+    <div class="overlay" id="overlay" onclick="closeAllDrawers()"></div>
+
+    <!-- Slide Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-header">
+            <h3>Keranjang Belanja</h3>
+            <button class="icon-btn" onclick="toggleCart()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <!-- Items akan diisi via JavaScript -->
+        </div>
+        <div class="cart-footer">
+            <div style="display: flex; justify-content: space-between; font-weight: bold; margin-bottom: 10px;">
+                <span>Total:</span>
+                <span id="totalPrice">Rp 0</span>
+            </div>
+            <button class="btn-checkout" onclick="checkoutWA()">
+                <i class="fa-brands fa-whatsapp" style="font-size: 1.2rem;"></i> Checkout via WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <!-- Menu Drawer (Titik 3 Navigasi) -->
+    <div class="menu-drawer" id="menuDrawer">
+        <h3>Menu & Info</h3>
+        <p style="margin-top: 10px; color: var(--text-secondary);">Ikuti Media Sosial Kami:</p>
+        <div class="social-links">
+            <a href="https://wa.me/6281234567890" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+            <a href="https://instagram.com" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://tiktok.com" target="_blank"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+    </div>
+
+    <!-- Sticky Bottom Navigation / Footer -->
+    <footer class="bottom-footer">
+        <div class="brand-info">
+            <span class="brand-name">Dapur Rasa</span>
+            <span class="brand-slogan">Lezat • Higienis • Cepat</span>
+        </div>
+        
+        <div class="footer-controls">
+            <!-- Theme Toggle Button -->
+            <button class="icon-btn" onclick="toggleTheme()" id="themeBtn" title="Ubah Mode">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+
+            <!-- Cart Button -->
+            <button class="icon-btn" onclick="toggleCart()" title="Keranjang">
+                <i class="fa-solid fa-cart-shopping"></i>
+                <span class="cart-badge" id="cartBadge">0</span>
+            </button>
+
+            <!-- Titik 3 / Menu Bars Button -->
+            <button class="icon-btn" onclick="toggleMenuDrawer()" title="Menu Lainnya">
+                <i class="fa-solid fa-bars"></i> <!-- Menu Garis 3 -->
+            </button>
+        </div>
+    </footer>
+
+    <!-- JavaScript logic -->
+    <script>
+        let cart = [];
+        const phoneWA = "6281234567890"; // Ganti dengan nomor WhatsApp Anda (Format Internasional)
+
+        // Theme Toggle Function
+        function toggleTheme() {
+            const body = document.body;
+            const themeBtn = document.getElementById('themeBtn');
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.removeAttribute('data-theme');
+                themeBtn.innerHTML = '<i class="fa-solid fa-moon"></i>';
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                themeBtn.innerHTML = '<i class="fa-solid fa-sun"></i>';
+            }
+        }
+
+        // Drawer Controls
+        function toggleCart() {
+            document.getElementById('cartModal').classList.toggle('active');
+            document.getElementById('overlay').classList.toggle('active');
+        }
+
+        function toggleMenuDrawer() {
+            document.getElementById('menuDrawer').classList.toggle('active');
+            document.getElementById('overlay').classList.toggle('active');
+        }
+
+        function closeAllDrawers() {
+            document.getElementById('cartModal').classList.remove('active');
+            document.getElementById('menuDrawer').classList.remove('active');
+            document.getElementById('overlay').classList.remove('active');
+        }
+
+        // Cart Logic
+        function addToCart(name, price) {
+            const existingItem = cart.find(item => item.name === name);
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({ name, price, qty: 1 });
+            }
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const cartItemsContainer = document.getElementById('cartItems');
+            const cartBadge = document.getElementById('cartBadge');
+            const totalPrice = document.getElementById('totalPrice');
+
+            cartItemsContainer.innerHTML = '';
+            let total = 0;
+            let totalQty = 0;
+
+            if(cart.length === 0) {
+                cartItemsContainer.innerHTML = '<p style="text-align:center; color: var(--text-secondary);">Keranjang masih kosong</p>';
+            }
+
+            cart.forEach(item => {
+                total += item.price * item.qty;
+                totalQty += item.qty;
+
+                const itemElement = document.createElement('div');
+                itemElement.className = 'cart-item';
+                itemElement.innerHTML = `
+                    <div>
+                        <div style="font-weight:600">${item.name}</div>
+                        <div style="font-size:0.85rem; color:var(--text-secondary)">Rp ${item.price.toLocaleString('id-ID')} x ${item.qty}</div>
+                    </div>
+                    <div style="font-weight:bold">
+                        Rp ${(item.price * item.qty).toLocaleString('id-ID')}
+                    </div>
+                `;
+                cartItemsContainer.appendChild(itemElement);
+            });
+
+            cartBadge.innerText = totalQty;
+            totalPrice.innerText = `Rp ${total.toLocaleString('id-ID')}`;
+        }
+
+        // WhatsApp Checkout Integration
+        function checkoutWA() {
+            if (cart.length === 0) {
+                alert("Keranjang Anda masih kosong!");
+                return;
+            }
+
+            let message = "Halo Dapur Rasa, saya ingin memesan:\n\n";
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                const subtotal = item.price * item.qty;
+                total += subtotal;
+                message += `${index + 1}. ${item.name} (${item.qty}x) = Rp ${subtotal.toLocaleString('id-ID')}\n`;
+            });
+
+            message += `\n*Total Pembayaran: Rp ${total.toLocaleString('id-ID')}*`;
+            message += `\n\nMohon konfirmasi pesanan saya, terima kasih!`;
+
+            const encodedMessage = encodeURIComponent(message);
+            window.open(`https://wa.me/${phoneWA}?text=${encodedMessage}`, '_blank');
+        }
+    </script>
+</body>
+</html>
